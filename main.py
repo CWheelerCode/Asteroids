@@ -53,11 +53,19 @@ def main():
         # Loads the player
         updatable.update(dt)
         # Collision Detection - (Parameter should be who it collides with)
-        for obj in asteroids:
-            if obj.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print ("Game over!")
                 sys.exit()
+
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
+
 
         for object in drawable:
             object.draw(screen)
